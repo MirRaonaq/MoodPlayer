@@ -2,8 +2,10 @@ import type { NextRequest } from "next/server";
 import { cookies } from "next/headers";
 import { AUTH_COOKIE_NAME, isValidSessionCookie } from "@/lib/auth";
 import { searchTracks } from "@/lib/itunes";
+import { isPublicNoticeMode, publicNoticeApiResponse } from "@/lib/public-notice";
 
 export async function GET(request: NextRequest) {
+  if (isPublicNoticeMode()) return publicNoticeApiResponse();
   const cookieStore = await cookies();
   if (!isValidSessionCookie(cookieStore.get(AUTH_COOKIE_NAME))) {
     return Response.json(

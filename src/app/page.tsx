@@ -1,7 +1,9 @@
 import { cookies } from "next/headers";
 import { AUTH_COOKIE_NAME, getAuthConfigurationError, isValidSessionCookie } from "@/lib/auth";
+import { isPublicNoticeMode } from "@/lib/public-notice";
 import { LogoutButton, UnlockForm } from "./auth-controls";
 import MusicSearch from "./music-search";
+import PreviewNotice from "./preview-notice";
 
 export const metadata = {
   robots: { index: false, follow: false },
@@ -9,6 +11,8 @@ export const metadata = {
 
 export default async function Home() {
   const cookieStore = await cookies();
+  if (isPublicNoticeMode()) return <PreviewNotice />;
+
   const authorized = isValidSessionCookie(cookieStore.get(AUTH_COOKIE_NAME));
 
   if (!authorized) {

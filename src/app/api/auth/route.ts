@@ -6,6 +6,7 @@ import {
   isPasswordCorrect,
   SESSION_MAX_AGE_SECONDS,
 } from "@/lib/auth";
+import { isPublicNoticeMode, publicNoticeApiResponse } from "@/lib/public-notice";
 
 const COOKIE_OPTIONS = {
   httpOnly: true,
@@ -20,6 +21,7 @@ const WINDOW_MS = 15 * 60 * 1000;
 const attempts = new Map<string, { count: number; resetAt: number }>();
 
 export async function POST(request: Request) {
+  if (isPublicNoticeMode()) return publicNoticeApiResponse();
   const configurationError = getAuthConfigurationError();
   if (configurationError) {
     return Response.json(
@@ -90,6 +92,7 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE() {
+  if (isPublicNoticeMode()) return publicNoticeApiResponse();
   const cookieStore = await cookies();
   cookieStore.set(AUTH_COOKIE_NAME, "", { ...COOKIE_OPTIONS, maxAge: 0 });
   return Response.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });

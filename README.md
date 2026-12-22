@@ -36,6 +36,8 @@ Generate a session secret with `node -e "console.log(require('node:crypto').rand
 
 Login attempts are throttled in memory per server process (five failures per 15 minutes). This is a basic deterrent, not shared rate limiting across serverless instances; use an edge or shared-store limit for a public deployment.
 
+Set `MOODPLAYER_PUBLIC_NOTICE=1` on a public deployment to show only a "private preview" screen with a LinkedIn contact link. In that mode the app, search API and login API are disabled (404), so the password and session secret aren't needed there.
+
 ## Notes
 
 - `package.json` overrides `@babel/core` to 7.29.16 because a newer Babel release wasn't fully available on the npm mirror. Remove the override once `npm install` works without it.
