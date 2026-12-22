@@ -152,7 +152,7 @@ export default function MusicSearch() {
                   type="button"
                   onClick={() => pickMood(mood.query)}
                   aria-pressed={active}
-                  className={`min-h-9 rounded-full border px-3.5 text-sm transition active:scale-95 ${
+                  className={`min-h-11 rounded-full border px-3.5 text-sm transition active:scale-95 ${
                     active
                       ? "border-violet-400/70 bg-violet-500/20 text-violet-100"
                       : "border-white/10 bg-white/[0.04] text-zinc-300"
@@ -324,7 +324,7 @@ function NowPlaying({ playback, onStop }: { playback: Playback; onStop: () => vo
             href={track.appleMusicUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 rounded-full bg-gradient-to-br from-pink-500 to-rose-500 px-3 py-2 text-xs font-semibold text-white active:scale-95"
+            className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-gradient-to-br from-pink-500 to-rose-500 px-3 text-xs font-semibold text-white active:scale-95"
           >
             Apple Music
           </a>
