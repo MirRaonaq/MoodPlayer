@@ -7,7 +7,7 @@ The original 2018 version was an iOS app that shuffled songs from your local lib
 
 ## Status
 
-Step 1 is done: you can search the Apple Music catalog through the free [iTunes Search API](https://performance-partners.apple.com/search-api), play 30-second previews, and open any song in Apple Music.
+Step 1 is done: you can search the Apple Music catalog through the free [iTunes Search API](https://performance-partners.apple.com/search-api), play 30-second previews, and open any song in Apple Music. The iPhone-first UI has one-tap mood starters, loading skeletons, empty and error states with retry, and a now-playing bar with preview progress.
 
 Planned next steps:
 
