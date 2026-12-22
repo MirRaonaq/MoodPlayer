@@ -18,10 +18,15 @@ export default function PreviewNotice() {
           Private preview
         </span>
         <h1 className="mt-3 text-2xl font-bold tracking-tight text-white">
-          MoodPlayer isn&apos;t open yet
+          Music for whatever mood you&apos;re in
         </h1>
         <p className="mt-2 text-sm leading-6 text-zinc-400">
-          MoodPlayer is in private preview. If you&apos;d like access, reach out to me on LinkedIn.
+          MoodPlayer turns a feeling into a soundtrack. Pick a vibe or describe your mood,
+          preview matching songs from the Apple Music catalog, and keep listening in Apple Music.
+        </p>
+        <p className="mt-3 text-sm leading-6 text-zinc-400">
+          It&apos;s currently open to friends and family. If you&apos;d like access, reach out to me
+          on LinkedIn.
         </p>
         <a
           href={LINKEDIN_URL}
