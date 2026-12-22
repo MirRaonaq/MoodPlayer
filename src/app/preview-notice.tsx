@@ -1,3 +1,4 @@
+import { LogoMark } from "@/lib/logo";
 import { LINKEDIN_URL } from "@/lib/public-notice";
 
 export default function PreviewNotice() {
@@ -8,11 +9,9 @@ export default function PreviewNotice() {
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-96 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,0.3),transparent_70%)]"
       />
       <section className="w-full rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl shadow-black/30 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-violet-300/80">
-          MoodPlayer
-        </p>
-        <div className="mt-8 grid h-12 w-12 place-items-center rounded-full bg-violet-500/15 text-xl text-violet-300">
-          ♪
+        <div className="flex items-center gap-3">
+          <LogoMark size={56} className="rounded-[13px] shadow-lg shadow-fuchsia-900/40" />
+          <span className="text-lg font-semibold tracking-tight text-white">MoodPlayer</span>
         </div>
         <span className="mt-5 inline-flex rounded-full border border-violet-400/30 bg-violet-500/10 px-3 py-1 text-xs font-medium text-violet-200">
           Private preview

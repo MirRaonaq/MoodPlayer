@@ -15,7 +15,26 @@ Planned next steps:
 2. Storage for requests, picks and feedback.
 3. An eval harness: an offline prompt set, an LLM judge for mood fit, and real skip and like rates.
 4. An eval dashboard that compares prompt and model versions.
-5. Optional: Apple MusicKit for saving playlists and personalization. This needs an Apple Developer account.
+
+## Library cleaner
+
+`/library` connects to your Apple Music library through [MusicKit on the Web](https://developer.apple.com/musickit/) and shows your saved songs one card at a time, with artwork and a 30-second preview when one exists. Swipe right (or tap ♥, or press →) to keep a song, swipe left (✕ or ←) to flag it for removal, and use skip or undo when you change your mind. Decisions are saved in the browser, so you can stop and pick up later.
+
+Apple's API can read a library and create playlists, but it has no way to delete songs from a library. So the cleaner never deletes anything: **Save as Apple Music playlist** creates a "MoodPlayer · To remove" playlist with every flagged song, and you delete them from your library in the Music app (press and hold a song → Delete from Library).
+
+This needs an [Apple Developer Program](https://developer.apple.com/programs/) membership and an Apple Music subscription. Create a Media ID and a MusicKit private key in Certificates, Identifiers & Profiles, then set these server-only variables:
+
+```bash
+APPLE_MUSIC_TEAM_ID="your 10-character team ID"
+APPLE_MUSIC_KEY_ID="the MusicKit key ID"
+APPLE_MUSIC_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"
+```
+
+The server signs a 12-hour developer token from the key and only gives it to unlocked sessions. Without these variables the page explains what's missing.
+
+## Logo
+
+The MoodPlayer mark is an "M" drawn as a sound wave whose middle dips into a smile, on a violet-to-pink gradient. `src/lib/logo.tsx` is the source of truth: it drives the in-app logo and the generated app icons (`/icon`, `/apple-icon`). A standalone copy is in `public/logo.svg`.
 
 ## Run locally
 
