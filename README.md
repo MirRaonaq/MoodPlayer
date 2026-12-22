@@ -21,10 +21,20 @@ Planned next steps:
 
 ```bash
 npm install
+```
+
+Set the server-only password and signing secret before starting the app:
+
+```bash
+# Create .env.local and set both values. Keep this file private.
+MOODPLAYER_PASSWORD="a unique passphrase with at least 16 characters"
+MOODPLAYER_SESSION_SECRET="a random secret with at least 32 characters"
 npm run dev
 ```
 
-Open http://localhost:3000. To try it on your phone, deploy it, then use Share → Add to Home Screen in Safari.
+Generate a session secret with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"`. Configure both environment variables in the hosting provider before deploying. Without them the app stays locked and displays setup instructions. An unlocked browser stays signed in for 14 days; changing either secret invalidates existing sessions, and **Lock** signs out the current browser. To try it on your phone, deploy it, then use Share → Add to Home Screen in Safari.
+
+Login attempts are throttled in memory per server process (five failures per 15 minutes). This is a basic deterrent, not shared rate limiting across serverless instances; use an edge or shared-store limit for a public deployment.
 
 ## Notes
 
